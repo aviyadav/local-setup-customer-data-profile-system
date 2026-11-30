@@ -1,0 +1,24 @@
+syncs:
+  - name: ai_conference_invite
+    model: model_ai_engaged_customers
+    record_key: [customer_id, conference]
+    destination: {type: sqlite, table: audience_members}
+    export_csv: true
+    mapping:
+      customer_id: customer_id
+      email: email
+      audience: audience
+      campaign: campaign
+      ai_article_views: ai_article_views
+      engagement_score: engagement_score
+  - name: premium_upsell
+    model: model_engaged_non_premium
+    record_key: [customer_id]
+    destination: {type: sqlite, table: audience_members}
+    export_csv: true
+    mapping:
+      customer_id: customer_id
+      email: email
+      audience: current_tier
+      campaign: campaign
+      engagement_score: engagement_score
